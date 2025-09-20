@@ -1,0 +1,12 @@
+[build]
+	command = "npm run build"
+	publish = "dist"
+
+[context.production.environment]
+	# DO NOT commit real secrets here. Set API_KEY in Netlify Site settings instead.
+	# API_KEY = "AIzaSyDu0V212FrJlQv40nLugFzZPszDH_h_jO0"
+
+[[redirects]]
+	from = "/api/*"
+	to = "/.netlify/functions/:splat"
+	status = 200
