@@ -225,7 +225,8 @@ const App: React.FC = () => {
     }
 
     const canvas = await html2canvas(element, { scale: 3, useCORS: true });
-    const imgData = canvas.toDataURL('image/png');
+    // Use JPEG with high quality for smaller file size
+    const imgData = canvas.toDataURL('image/jpeg', 0.95);
 
     const pdf = new jsPDF({
         orientation: 'portrait',
@@ -233,7 +234,7 @@ const App: React.FC = () => {
         format: [canvas.width, canvas.height]
     });
 
-    pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+    pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
     pdf.save(`${cvData.personalInfo.fullName || 'CV'}_MyCV.ng.pdf`);
     setIsDownloading(false);
   };
